@@ -1,0 +1,88 @@
+00001A2A Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 23/12/2024 11:54:23
+
+00000000                             1  ; ==============================================================================
+00000000                             2  ; SCOREBOARD MANAGEMENT
+00000000                             3  ; ==============================================================================
+00000000                             4              
+00000000                             5  ; ------------------------------------------------------------------------------
+00000000                             6  SCOINIT
+00000000                             7  ; INITIALIZE SCOREBOARD
+00000000                             8  ; INPUT    : NONE 
+00000000                             9  ; OUTPUT   : NONE
+00000000                            10  ; MODIFIES : NONE
+00000000                            11  ; ------------------------------------------------------------------------------
+Line 12 ERROR: Undefined symbol
+00000000  4279 004DBD16             12              CLR.W   (SCOHIT)
+Line 13 ERROR: Undefined symbol
+00000006  33FC 0005 005455B8        13              MOVE.W  #5,(HEALTH)
+0000000E  4E75                      14              RTS
+00000010                            15              
+00000010                            16  ; ------------------------------------------------------------------------------
+00000010                            17  SCOPLOT
+00000010                            18  ; PLOT THE SCOREBOARD
+00000010                            19  ; INPUT    : NONE 
+00000010                            20  ; OUTPUT   : NONE
+00000010                            21  ; MODIFIES : NONE
+00000010                            22  ; ------------------------------------------------------------------------------
+00000010                            23  
+00000010  48E7 C040                 24              MOVEM.L D0-D1/A1,-(A7)
+00000014                            25  
+00000014                            26              ; SET BACKGROUND COLOR
+00000014  103C 0051                 27              MOVE.B  #81,D0
+Line 28 ERROR: Undefined symbol
+00000018  223C 004DBD16             28              MOVE.L  #SCOFCOL,D1
+0000001E  4E4F                      29              TRAP    #15
+00000020                            30              
+00000020                            31              ; SET FIRST LINE POSITION
+00000020  103C 000B                 32              MOVE.B  #11,D0
+Line 33 ERROR: Undefined symbol
+00000024  323C BD16                 33              MOVE.W  #SCOLINE1,D1
+00000028  4E4F                      34              TRAP    #15
+0000002A                            35  
+0000002A                            36              ; PRINT FIRST LINE
+0000002A  43F9 00000062             37              LEA     .TXT1,A1
+00000030  4281                      38              CLR.L   D1
+Line 39 ERROR: Undefined symbol
+00000032  3239 004DBD16             39              MOVE.W  (SCOHIT),D1
+00000038  103C 0011                 40              MOVE.B  #17,D0
+0000003C  4E4F                      41              TRAP    #15
+0000003E                            42  
+0000003E                            43              ; SET SECOND LINE POSITION
+0000003E  103C 000B                 44              MOVE.B  #11,D0
+Line 45 ERROR: Undefined symbol
+00000042  323C BD16                 45              MOVE.W  #SCOLINE2,D1
+00000046  4E4F                      46              TRAP    #15
+00000048                            47  
+00000048                            48              ; PRINT SECOND LINE
+00000048  43F9 0000006D             49              LEA     .TXT2,A1
+0000004E  4281                      50              CLR.L   D1
+Line 51 ERROR: Undefined symbol
+00000050  3239 004DBD16             51              MOVE.W  (HEALTH),D1
+00000056  103C 0011                 52              MOVE.B  #17,D0
+0000005A  4E4F                      53              TRAP    #15
+0000005C                            54              
+0000005C  4CDF 0203                 55              MOVEM.L (A7)+,D0-D1/A1
+00000060                            56              
+00000060  4E75                      57              RTS
+00000062= 48 49 54 20 20 20 ...     58  .TXT1       DC.B    'HIT      :',0
+0000006D= 48 45 41 4C 54 48 ...     59  .TXT2       DC.B    'HEALTH   :',0
+00000078                            60  
+00000078                            61  
+00000078                            62  
+00000078                            63  
+00000078                            64  
+Line 65 WARNING: END directive missing, starting address not set
+
+7 errors detected
+1 warning generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+SCOINIT             0
+SCOPLOT             10
+SCOPLOT:TXT1        62
+SCOPLOT:TXT2        6D
